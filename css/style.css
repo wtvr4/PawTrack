@@ -1,0 +1,67 @@
+/* ==========================================================
+   pawtrack - style sheet used by all pages here
+
+   sections:
+   1. variables
+   2. reset & base
+   3. layout
+   4. header and nav
+   5. buttons
+   6. cards and badges
+   7. forms
+   8. checklist and progress
+   9. tables
+   10. page specific bits
+   11. footer
+   12. responsive
+   ========================================================== */
+
+/* 1. variables (if i change a color here it changes everywhere)  */
+:root {
+  --green: #1B5E4F;
+  --green-dark: #0F3D33;
+  --green-soft: #E3EFEA;
+  --bg: #F2F6F4;
+  --card: #FFFFFF;
+  --border: #DCE5E1;
+  --border-strong: #AFC2BB;
+  --text: #14211E;
+  --muted: #4A5A56;
+
+  --success-bg: #DDF1E7;  --success-text: #0F5132;
+  --warning-bg: #FCEBC5;  --warning-text: #6B4300;
+  --danger-bg: #FBE3E0;   --danger-text: #8F1D14;
+  --neutral-bg: #E8EEEB;  --neutral-text: #3E4D49;
+
+  --radius: 16px;
+  --radius-small: 10px;
+  --gap: 24px;
+}
+
+/*  2. reset & base (starting point for the whole page: font, colors, heading sizes, links)  */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: 40px; line-height: 1.1; }
+h2 { font-size: 22px; }
+h3 { font-size: 19px; }
+
+p { margin: 0; }
+
+a { color: var(--green); }
+a:hover { color: var(--green-dark); }
