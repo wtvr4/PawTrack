@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PawTrack - Vet &amp; Vaccines</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html">
+        <span class="logo-icon">PW</span>
+        PawTrack
+      </a>
+
+      <nav class="main-nav">
+        <a href="../index.html">Dashboard</a>
+        <a href="pets.html">Pets</a>
+        <a href="food.html">Food</a>
+        <a href="vet.html" class="active">Vet &amp; Vaccines</a>
+      </nav>
+
+      <div class="pet-switcher">
+        <label for="petSelect">Pet</label>
+        <select id="petSelect">
+          <option value="all">All pets</option>
+          <option value="luna">Luna</option>
+          <option value="milo">Milo</option>
+          <option value="saqr">Saqr</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="page-header">
+      <div>
+        <p class="eyebrow">Health</p>
+        <h1>Vet visits &amp; vaccines</h1>
+        <p class="subtitle">Keep appointments and vaccine dates under control.</p>
+      </div>
+    </section>
+
+    <!-- ===== Countdown + vaccine status ===== -->
+    <section class="layout-2">
+
+      <div class="card card-green">
+        <p class="label">Next vet visit</p>
+        <div class="row countdown">
+          <span class="big-number" id="visitDays">3</span>
+          <span class="countdown-text">days to go</span>
+        </div>
+        <p class="visit-title">Milo &middot; Annual check-up</p>
+        <p class="soft visit-info">Sat, 31 Oct &middot; 10:30 AM &middot; Paws &amp; Wings Clinic</p>
+      </div>
+
+      <div class="card">
+        <h2>Vaccine status</h2>
+        <ul class="list" id="vaccineList">
+          <li>
+            <div><div class="item-title">Rabies booster</div><div class="item-sub">Luna &middot; due 9 Nov</div></div>
+            <span class="badge badge-warning">Due soon</span>
+          </li>
+          <li>
+            <div><div class="item-title">Parvo booster</div><div class="item-sub">Milo &middot; due 12 Dec</div></div>
+            <span class="badge badge-success">Up to date</span>
+          </li>
+          <li>
+            <div><div class="item-title">Annual health screen</div><div class="item-sub">Saqr &middot; was due 24 Oct</div></div>
+            <span class="badge badge-danger">Overdue</span>
+          </li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ===== Book a visit ===== -->
+    <section class="card">
+      <h2>Book a vet visit</h2>
+      <p class="card-note">Add an upcoming appointment or log a past one.</p>
+
+      <form id="visitForm" novalidate>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="visitPet">Pet *</label>
+            <select id="visitPet">
+              <option value="">Choose...</option>
+              <option value="luna">Luna</option>
+              <option value="milo">Milo</option>
+              <option value="saqr">Saqr</option>
+            </select>
+            <span class="error-text" id="visitPetError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="visitDate">Date *</label>
+            <input type="date" id="visitDate">
+            <span class="error-text" id="visitDateError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="visitTime">Time</label>
+            <input type="time" id="visitTime">
+          </div>
+
+          <div class="form-group">
+            <label for="visitReason">Reason *</label>
+            <input type="text" id="visitReason" placeholder="e.g. Annual check-up">
+            <span class="error-text" id="visitReasonError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="visitClinic">Clinic</label>
+            <input type="text" id="visitClinic" placeholder="e.g. Paws &amp; Wings Clinic">
+          </div>
+
+          <div class="form-group">
+            <label for="visitCost">Cost (AED)</label>
+            <input type="number" id="visitCost" min="0" placeholder="e.g. 150">
+          </div>
+
+        </div>
+
+        <div class="form-group form-group-spaced">
+          <label for="visitNotes">Notes</label>
+          <textarea id="visitNotes" placeholder="Diagnosis, advice, medicine given..."></textarea>
+        </div>
+
+        <div class="row">
+          <button type="submit" class="btn">Save visit</button>
+          <button type="reset" class="btn btn-secondary">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Visit history ===== -->
+    <section class="card">
+      <h2>Visit history</h2>
+      <p class="card-note">Upcoming visits first, then past ones.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Pet</th>
+              <th>Reason</th>
+              <th>Clinic</th>
+              <th>Cost</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="visitBody">
+            <tr>
+              <td>31 Oct</td>
+              <td><span class="pet-tag pet-orange">Milo</span></td>
+              <td>Annual check-up</td>
+              <td>Paws &amp; Wings Clinic</td>
+              <td>AED 150</td>
+              <td><span class="badge badge-warning">Upcoming</span></td>
+              <td><button type="button" class="btn btn-danger btn-small">Delete</button></td>
+            </tr>
+            <tr>
+              <td>12 Sep</td>
+              <td><span class="pet-tag pet-purple">Luna</span></td>
+              <td>Dental cleaning</td>
+              <td>Paws &amp; Wings Clinic</td>
+              <td>AED 220</td>
+              <td><span class="badge badge-neutral">Completed</span></td>
+              <td><button type="button" class="btn btn-danger btn-small">Delete</button></td>
+            </tr>
+            <tr>
+              <td>3 Aug</td>
+              <td><span class="pet-tag pet-blue">Saqr</span></td>
+              <td>Wing check</td>
+              <td>Falcon Hospital</td>
+              <td>AED 300</td>
+              <td><span class="badge badge-neutral">Completed</span></td>
+              <td><button type="button" class="btn btn-danger btn-small">Delete</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Add a vaccine ===== -->
+    <section class="card">
+      <h2>Add a vaccine</h2>
+      <p class="card-note">The status (up to date, due soon, overdue) is worked out from the due date.</p>
+
+      <form id="vaccineForm" novalidate>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="vaccinePet">Pet *</label>
+            <select id="vaccinePet">
+              <option value="">Choose...</option>
+              <option value="luna">Luna</option>
+              <option value="milo">Milo</option>
+              <option value="saqr">Saqr</option>
+            </select>
+            <span class="error-text" id="vaccinePetError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="vaccineName">Vaccine *</label>
+            <input type="text" id="vaccineName" placeholder="e.g. Rabies booster">
+            <span class="error-text" id="vaccineNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="vaccineGiven">Date given</label>
+            <input type="date" id="vaccineGiven">
+          </div>
+
+          <div class="form-group">
+            <label for="vaccineDue">Next due *</label>
+            <input type="date" id="vaccineDue">
+            <span class="error-text" id="vaccineDueError"></span>
+          </div>
+
+        </div>
+
+        <div class="row">
+          <button type="submit" class="btn">Save vaccine</button>
+          <button type="reset" class="btn btn-secondary">Clear</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PawTrack</span>
+      <nav>
+        <a href="pets.html">Pets</a>
+        <a href="food.html">Food</a>
+        <a href="vet.html">Vet &amp; Vaccines</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- JavaScript  -->
+
+</body>
+</html>

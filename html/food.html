@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PawTrack - Food</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html">
+        <span class="logo-icon">PW</span>
+        PawTrack
+      </a>
+
+      <nav class="main-nav">
+        <a href="../index.html">Dashboard</a>
+        <a href="pets.html">Pets</a>
+        <a href="food.html" class="active">Food</a>
+        <a href="vet.html">Vet &amp; Vaccines</a>
+      </nav>
+
+      <div class="pet-switcher">
+        <label for="petSelect">Pet</label>
+        <select id="petSelect">
+          <option value="all">All pets</option>
+          <option value="luna">Luna</option>
+          <option value="milo">Milo</option>
+          <option value="saqr">Saqr</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="page-header">
+      <div>
+        <p class="eyebrow">Food</p>
+        <h1>Feeding</h1>
+        <p class="subtitle">Today's meals, a portion calculator, and the full meal log.</p>
+      </div>
+    </section>
+
+    <!-- ===== Today's meals + calculator ===== -->
+    <section class="layout-2">
+
+      <div class="card">
+        <h2>Today's meals</h2>
+        <p class="card-note">The checklist starts fresh every day.</p>
+
+        <div class="progress-row">
+          <div class="progress"><div class="progress-fill" style="width: 50%;"></div></div>
+          <span class="progress-text">2 of 4 fed</span>
+        </div>
+
+        <ul class="checklist" id="mealChecklist">
+          <li class="check-item done">
+            <label><input type="checkbox" checked><span>Morning meal</span></label>
+            <span class="pet-tag pet-purple">Luna</span>
+            <span class="time">7:30 AM</span>
+            <span class="badge badge-success">Fed</span>
+          </li>
+          <li class="check-item done">
+            <label><input type="checkbox" checked><span>Morning meal</span></label>
+            <span class="pet-tag pet-orange">Milo</span>
+            <span class="time">7:30 AM</span>
+            <span class="badge badge-success">Fed</span>
+          </li>
+          <li class="check-item">
+            <label><input type="checkbox"><span>Evening meal</span></label>
+            <span class="pet-tag pet-purple">Luna</span>
+            <span class="time">6:00 PM</span>
+            <span class="badge badge-neutral">Upcoming</span>
+          </li>
+          <li class="check-item">
+            <label><input type="checkbox"><span>Evening meal</span></label>
+            <span class="pet-tag pet-orange">Milo</span>
+            <span class="time">6:30 PM</span>
+            <span class="badge badge-neutral">Upcoming</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Portion calculator</h2>
+        <p class="card-note">A rough daily amount based on weight and activity.</p>
+
+        <form id="portionForm" novalidate>
+          <div class="stack calc-fields">
+            <div class="form-group">
+              <label for="calcWeight">Weight (kg)</label>
+              <input type="number" id="calcWeight" min="0" step="0.1" placeholder="e.g. 4.2">
+            </div>
+            <div class="form-group">
+              <label for="calcActivity">Activity level</label>
+              <select id="calcActivity">
+                <option value="low">Low</option>
+                <option value="normal" selected>Normal</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn">Calculate</button>
+        </form>
+
+        <div class="result-box" id="portionResult">Result will show here</div>
+      </div>
+
+    </section>
+
+    <!-- ===== Add a meal ===== -->
+    <section class="card">
+      <h2>Log a meal</h2>
+      <p class="card-note">Record what a pet ate.</p>
+
+      <form id="mealForm" novalidate>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="mealPet">Pet *</label>
+            <select id="mealPet">
+              <option value="">Choose...</option>
+              <option value="luna">Luna</option>
+              <option value="milo">Milo</option>
+              <option value="saqr">Saqr</option>
+            </select>
+            <span class="error-text" id="mealPetError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="mealType">Meal *</label>
+            <select id="mealType">
+              <option value="morning">Morning</option>
+              <option value="afternoon">Afternoon</option>
+              <option value="evening">Evening</option>
+              <option value="snack">Snack</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mealFood">Food *</label>
+            <input type="text" id="mealFood" placeholder="e.g. Dry kibble">
+            <span class="error-text" id="mealFoodError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="mealAmount">Amount (g) *</label>
+            <input type="number" id="mealAmount" min="0" placeholder="e.g. 60">
+            <span class="error-text" id="mealAmountError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="mealTime">Time *</label>
+            <input type="time" id="mealTime">
+            <span class="error-text" id="mealTimeError"></span>
+          </div>
+
+        </div>
+
+        <div class="row">
+          <button type="submit" class="btn">Add to log</button>
+          <button type="reset" class="btn btn-secondary">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Meal log ===== -->
+    <section class="card">
+      <div class="section-title">
+        <h2>Meal log</h2>
+        <div class="filter-row">
+          <button type="button" class="chip active">All</button>
+          <button type="button" class="chip">Today</button>
+          <button type="button" class="chip">This week</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Pet</th>
+              <th>Meal</th>
+              <th>Food</th>
+              <th>Amount</th>
+              <th>Time</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="mealLogBody">
+            <tr>
+              <td>28 Oct</td>
+              <td><span class="pet-tag pet-purple">Luna</span></td>
+              <td>Morning</td>
+              <td>Dry kibble</td>
+              <td>60 g</td>
+              <td>7:32 AM</td>
+              <td><button type="button" class="btn btn-danger btn-small">Delete</button></td>
+            </tr>
+            <tr>
+              <td>28 Oct</td>
+              <td><span class="pet-tag pet-orange">Milo</span></td>
+              <td>Morning</td>
+              <td>Wet food</td>
+              <td>350 g</td>
+              <td>7:35 AM</td>
+              <td><button type="button" class="btn btn-danger btn-small">Delete</button></td>
+            </tr>
+            <tr>
+              <td>27 Oct</td>
+              <td><span class="pet-tag pet-blue">Saqr</span></td>
+              <td>Evening</td>
+              <td>Quail</td>
+              <td>80 g</td>
+              <td>6:10 PM</td>
+              <td><button type="button" class="btn btn-danger btn-small">Delete</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PawTrack</span>
+      <nav>
+        <a href="pets.html">Pets</a>
+        <a href="food.html">Food</a>
+        <a href="vet.html">Vet &amp; Vaccines</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- JavaScript  -->
+
+</body>
+</html>
