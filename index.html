@@ -1,1 +1,224 @@
-home page
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PawTrack - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-icon">PW</span>
+        PawTrack
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html" class="active">Dashboard</a>
+        <a href="html/pets.html">Pets</a>
+        <a href="html/food.html">Food</a>
+        <a href="html/vet.html">Vet &amp; Vaccines</a>
+      </nav>
+
+      <div class="pet-switcher">
+        <label for="petSelect">Pet</label>
+        <select id="petSelect">
+          <option value="all">All pets</option>
+          <option value="luna">Luna</option>
+          <option value="milo">Milo</option>
+          <option value="saqr">Saqr</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== Page title ===== -->
+    <section class="page-header">
+      <div>
+        <p class="eyebrow" id="todayDate">Wednesday, 28 October</p>
+        <h1>Today's care overview</h1>
+        <p class="subtitle">Everything your pets need today, in one place.</p>
+      </div>
+      <div class="row">
+        <a class="btn" href="html/food.html">Log a meal</a>
+        <a class="btn btn-secondary" href="html/vet.html">Book vet visit</a>
+      </div>
+    </section>
+
+    <!-- ===== Summary numbers ===== -->
+    <section class="grid">
+      <div class="stat">
+        <div class="stat-number" id="statPets">3</div>
+        <div class="stat-label">Pets</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" id="statTasks">5</div>
+        <div class="stat-label">Tasks left today</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" id="statOverdue">1</div>
+        <div class="stat-label">Overdue</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" id="statNextVisit">3 days</div>
+        <div class="stat-label">Until next vet visit</div>
+      </div>
+    </section>
+
+    <!-- ===== Pets ===== -->
+    <section>
+      <div class="section-title">
+        <h2>Your pets</h2>
+        <a href="html/pets.html">Manage pets</a>
+      </div>
+
+      <div class="grid" id="petList">
+        <article class="pet-card">
+          <div class="pet-top">
+            <div class="avatar pet-purple">L</div>
+            <div>
+              <h3>Luna</h3>
+              <p>Cat &middot; Domestic shorthair</p>
+            </div>
+          </div>
+          <div class="pet-facts">
+            <div><strong>3 yrs</strong>Age</div>
+            <div><strong>4.2 kg</strong>Weight</div>
+          </div>
+          <span class="badge badge-success">All meals logged</span>
+        </article>
+
+        <article class="pet-card">
+          <div class="pet-top">
+            <div class="avatar pet-orange">M</div>
+            <div>
+              <h3>Milo</h3>
+              <p>Dog &middot; Labrador</p>
+            </div>
+          </div>
+          <div class="pet-facts">
+            <div><strong>5 yrs</strong>Age</div>
+            <div><strong>28 kg</strong>Weight</div>
+          </div>
+          <span class="badge badge-danger">Vet visit in 3 days</span>
+        </article>
+
+        <article class="pet-card">
+          <div class="pet-top">
+            <div class="avatar pet-blue">S</div>
+            <div>
+              <h3>Saqr</h3>
+              <p>Falcon &middot; Peregrine</p>
+            </div>
+          </div>
+          <div class="pet-facts">
+            <div><strong>2 yrs</strong>Age</div>
+            <div><strong>0.9 kg</strong>Weight</div>
+          </div>
+          <span class="badge badge-warning">Vaccine overdue</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Checklist + side cards ===== -->
+    <section class="layout-2">
+
+      <div class="card">
+        <h2>Today's checklist</h2>
+        <p class="card-note">Tick items off as you do them.</p>
+
+        <div class="progress-row">
+          <div class="progress"><div class="progress-fill" style="width: 37.5%;"></div></div>
+          <span class="progress-text">3 of 8 done</span>
+        </div>
+
+        <ul class="checklist" id="todayChecklist">
+          <li class="check-item done">
+            <label><input type="checkbox" checked><span>Morning meal</span></label>
+            <span class="pet-tag pet-purple">Luna</span>
+            <span class="time">7:30 AM</span>
+            <span class="badge badge-success">Done</span>
+          </li>
+          <li class="check-item done">
+            <label><input type="checkbox" checked><span>Morning meal</span></label>
+            <span class="pet-tag pet-orange">Milo</span>
+            <span class="time">7:30 AM</span>
+            <span class="badge badge-success">Done</span>
+          </li>
+          <li class="check-item">
+            <label><input type="checkbox"><span>Joint supplement</span></label>
+            <span class="pet-tag pet-orange">Milo</span>
+            <span class="time">8:00 AM</span>
+            <span class="badge badge-danger">Overdue</span>
+          </li>
+          <li class="check-item">
+            <label><input type="checkbox"><span>Weigh-in</span></label>
+            <span class="pet-tag pet-blue">Saqr</span>
+            <span class="time">10:00 AM</span>
+            <span class="badge badge-warning">Due soon</span>
+          </li>
+          <li class="check-item">
+            <label><input type="checkbox"><span>Evening meal</span></label>
+            <span class="pet-tag pet-purple">Luna</span>
+            <span class="time">6:00 PM</span>
+            <span class="badge badge-neutral">Upcoming</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="stack">
+
+        <div class="card card-green">
+          <p class="label">Next vet visit</p>
+          <div class="row countdown">
+            <span class="big-number" id="visitDays">3</span>
+            <span class="countdown-text">days to go</span>
+          </div>
+          <p class="visit-title">Milo &middot; Annual check-up</p>
+          <p class="soft visit-info">Sat, 31 Oct &middot; 10:30 AM</p>
+          <a class="btn btn-secondary" href="html/vet.html">View details</a>
+        </div>
+
+        <div class="card">
+          <h2>Vaccinations</h2>
+          <ul class="list" id="vaccineSummary">
+            <li>
+              <div><div class="item-title">Rabies booster</div><div class="item-sub">Luna &middot; due 9 Nov</div></div>
+              <span class="badge badge-warning">Due soon</span>
+            </li>
+            <li>
+              <div><div class="item-title">Parvo booster</div><div class="item-sub">Milo &middot; due 12 Dec</div></div>
+              <span class="badge badge-success">Up to date</span>
+            </li>
+            <li>
+              <div><div class="item-title">Annual health screen</div><div class="item-sub">Saqr &middot; was due 24 Oct</div></div>
+              <span class="badge badge-danger">Overdue</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PawTrack</span>
+      <nav>
+        <a href="html/pets.html">Pets</a>
+        <a href="html/food.html">Food</a>
+        <a href="html/vet.html">Vet &amp; Vaccines</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- JavaScript  -->
+
+</body>
+</html>

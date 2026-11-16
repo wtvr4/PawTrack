@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PawTrack - Pets</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html">
+        <span class="logo-icon">PW</span>
+        PawTrack
+      </a>
+
+      <nav class="main-nav">
+        <a href="../index.html">Dashboard</a>
+        <a href="pets.html" class="active">Pets</a>
+        <a href="food.html">Food</a>
+        <a href="vet.html">Vet &amp; Vaccines</a>
+      </nav>
+
+      <div class="pet-switcher">
+        <label for="petSelect">Pet</label>
+        <select id="petSelect">
+          <option value="all">All pets</option>
+          <option value="luna">Luna</option>
+          <option value="milo">Milo</option>
+          <option value="saqr">Saqr</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="page-header">
+      <div>
+        <p class="eyebrow">Pets</p>
+        <h1>Your pets</h1>
+        <p class="subtitle">Add a pet, update their details, or remove them.</p>
+      </div>
+    </section>
+
+    <!-- ===== Add / edit form ===== -->
+    <section class="card">
+      <h2 id="formTitle">Add a pet</h2>
+      <p class="card-note">All fields marked * are required.</p>
+
+      <form id="petForm" novalidate>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="petName">Name *</label>
+            <input type="text" id="petName" name="petName" placeholder="e.g. Luna">
+            <span class="error-text" id="petNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="petSpecies">Species *</label>
+            <select id="petSpecies" name="petSpecies">
+              <option value="">Choose...</option>
+              <option value="cat">Cat</option>
+              <option value="dog">Dog</option>
+              <option value="bird">Bird</option>
+              <option value="falcon">Falcon</option>
+              <option value="rabbit">Rabbit</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="error-text" id="petSpeciesError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="petBreed">Breed</label>
+            <input type="text" id="petBreed" name="petBreed" placeholder="e.g. Domestic shorthair">
+            <span class="error-text" id="petBreedError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="petBirthdate">Birthdate *</label>
+            <input type="date" id="petBirthdate" name="petBirthdate">
+            <span class="error-text" id="petBirthdateError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="petWeight">Weight (kg) *</label>
+            <input type="number" id="petWeight" name="petWeight" min="0" step="0.1" placeholder="e.g. 4.2">
+            <span class="error-text" id="petWeightError"></span>
+          </div>
+
+        </div>
+
+        <div class="row">
+          <button type="submit" class="btn">Save pet</button>
+          <button type="reset" class="btn btn-secondary">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Saved pets ===== -->
+    <section>
+      <div class="section-title">
+        <h2>Saved pets</h2>
+        <span class="badge badge-neutral" id="petCount">3 pets</span>
+      </div>
+
+      <div class="grid" id="petList">
+
+        <article class="pet-card">
+          <div class="pet-top">
+            <div class="avatar pet-purple">L</div>
+            <div>
+              <h3>Luna</h3>
+              <p>Cat &middot; Domestic shorthair</p>
+            </div>
+          </div>
+          <div class="pet-facts">
+            <div><strong>3 yrs</strong>Age</div>
+            <div><strong>4.2 kg</strong>Weight</div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-secondary btn-small">Edit</button>
+            <button type="button" class="btn btn-danger btn-small">Delete</button>
+          </div>
+        </article>
+
+        <article class="pet-card">
+          <div class="pet-top">
+            <div class="avatar pet-orange">M</div>
+            <div>
+              <h3>Milo</h3>
+              <p>Dog &middot; Labrador</p>
+            </div>
+          </div>
+          <div class="pet-facts">
+            <div><strong>5 yrs</strong>Age</div>
+            <div><strong>28 kg</strong>Weight</div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-secondary btn-small">Edit</button>
+            <button type="button" class="btn btn-danger btn-small">Delete</button>
+          </div>
+        </article>
+
+        <article class="pet-card">
+          <div class="pet-top">
+            <div class="avatar pet-blue">S</div>
+            <div>
+              <h3>Saqr</h3>
+              <p>Falcon &middot; Peregrine</p>
+            </div>
+          </div>
+          <div class="pet-facts">
+            <div><strong>2 yrs</strong>Age</div>
+            <div><strong>0.9 kg</strong>Weight</div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-secondary btn-small">Edit</button>
+            <button type="button" class="btn btn-danger btn-small">Delete</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PawTrack</span>
+      <nav>
+        <a href="pets.html">Pets</a>
+        <a href="food.html">Food</a>
+        <a href="vet.html">Vet &amp; Vaccines</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- JavaScript  -->
+
+</body>
+</html>
