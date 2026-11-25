@@ -141,3 +141,116 @@ main.container {
   flex-wrap: wrap;
   gap: 12px;
 }
+
+/* ---------- 4. header and nav (the top bar) ---------- */
+.site-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 24px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--green);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: 1 1 auto;
+}
+
+.main-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-small);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: #33423E;
+}
+
+.main-nav a:hover { background: var(--bg); }
+
+/* the link of the page i am on */
+.main-nav a.active {
+  background: var(--green-soft);
+  color: var(--green);
+  font-weight: 600;
+}
+
+.pet-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------- 5. buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--green);
+  border-radius: 12px;
+  background: var(--green);
+  color: #FFFFFF;
+  font: 600 15px Arial, Helvetica, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover { background: var(--green-dark); border-color: var(--green-dark); color: #FFFFFF; }
+
+.btn-secondary {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover { background: var(--bg); color: var(--text); border-color: var(--border-strong); }
+
+.btn-danger {
+  background: var(--card);
+  color: var(--danger-text);
+  border-color: #E5B3AD;
+}
+
+.btn-danger:hover { background: var(--danger-bg); color: var(--danger-text); border-color: #E5B3AD; }
+
+.btn-small { min-height: 36px; padding: 0 14px; font-size: 14px; }
