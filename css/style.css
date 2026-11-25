@@ -254,3 +254,330 @@ main.container {
 .btn-danger:hover { background: var(--danger-bg); color: var(--danger-text); border-color: #E5B3AD; }
 
 .btn-small { min-height: 36px; padding: 0 14px; font-size: 14px; }
+
+/* ---------- 6. cards and badges  ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.card h2 { margin-bottom: 4px; }
+.card .card-note { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+
+/* the dark green card (next vet visit) */
+.card-green {
+  background: var(--green);
+  border-color: var(--green);
+  color: #FFFFFF;
+}
+
+.card-green .label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #CFE6DF;
+}
+
+.card-green .soft { color: #CFE6DF; }
+
+/* the button inside the green card needs space above it */
+.card-green .btn { margin-top: 16px; }
+
+
+.countdown {
+  align-items: baseline;
+  margin: 12px 0;
+}
+
+.countdown-text {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.visit-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.visit-info {
+  margin-top: 4px;
+}
+
+.big-number {
+  font-size: 72px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+/* the small rounded status labels */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-success { background: var(--success-bg); color: var(--success-text); }
+.badge-warning { background: var(--warning-bg); color: var(--warning-text); }
+.badge-danger  { background: var(--danger-bg);  color: var(--danger-text); }
+.badge-neutral { background: var(--neutral-bg); color: var(--neutral-text); }
+
+
+.pet-tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+.pet-purple { background: #E4DDF7; color: #3B2A73; }
+.pet-orange { background: #FFE0CC; color: #7A3510; }
+.pet-blue   { background: #D5ECF7; color: #0F4A6B; }
+
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.stat .stat-number {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stat .stat-label { color: var(--muted); font-size: 14px; }
+
+/* the cards that show each pet */
+.pet-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pet-top { display: flex; align-items: center; gap: 14px; }
+
+/* the round circle with the pet's first letter */
+.avatar {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 24px;
+}
+
+.pet-top p { color: var(--muted); font-size: 14px; }
+
+
+.pet-card .badge { align-self: flex-start; }
+
+.pet-facts { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
+.pet-facts strong { display: block; color: var(--text); font-size: 16px; }
+
+/* ---------- 7. forms  ---------- */
+
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+
+
+.form-group-spaced { margin-bottom: 20px; }
+
+label { font-size: 14px; font-weight: 600; }
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: #FFFFFF;
+  color: var(--text);
+  font: 400 16px Arial, Helvetica, sans-serif;
+}
+
+textarea { padding: 10px 12px; min-height: 90px; resize: vertical; }
+
+
+input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
+  outline: 3px solid #9CC9BC;
+  outline-offset: 1px;
+}
+
+
+.error-text { color: var(--danger-text); font-size: 13px; min-height: 18px; }
+
+/* ---------- 8. checklist and progress  ---------- */
+.progress-row { display: flex; align-items: center; gap: 16px; margin: 18px 0 8px; }
+
+
+.progress {
+  flex: 1 1 auto;
+  height: 10px;
+  border-radius: 999px;
+  background: #E3EBE8;
+  overflow: hidden;
+}
+
+.progress-fill { height: 100%; background: var(--green); border-radius: 999px; }
+
+.progress-text { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+.checklist { list-style: none; margin: 0; padding: 0; }
+
+.check-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 6px 0;
+  border-top: 1px solid #E6EDEA;
+}
+
+.check-item label {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.check-item input[type="checkbox"] { width: 22px; height: 22px; margin: 0; accent-color: var(--green); }
+
+.check-item .time { min-width: 68px; font-size: 14px; color: var(--muted); }
+.check-item .badge { min-width: 84px; text-align: center; }
+
+
+.check-item.done label span { text-decoration: line-through; color: var(--muted); }
+
+
+.list { list-style: none; margin: 0; padding: 0; }
+
+.list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 12px 0;
+  border-top: 1px solid #E6EDEA;
+}
+
+.list .item-title { font-weight: 600; }
+.list .item-sub { font-size: 14px; color: var(--muted); }
+
+/* ---------- 9. tables (meal log and visit history) ---------- */
+
+
+.table-wrap { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+
+th {
+  text-align: left;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+
+td { padding: 12px; border-bottom: 1px solid #E6EDEA; vertical-align: middle; }
+
+/* ---------- 10. page specific bits  ---------- */
+
+
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--text);
+  font: 500 14px Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+
+.chip.active { background: var(--green); border-color: var(--green); color: #FFFFFF; font-weight: 600; }
+
+
+.result-box {
+  margin-top: 8px;
+  padding: 16px;
+  border-radius: var(--radius-small);
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+/* ---------- 11. footer ---------- */
+.site-footer {
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer-inner nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.footer-inner a { font-weight: 600; }
+
+/* ---------- 12. responsive (changes when resize) ---------- */
+
+/* under 900px the 2 columns become 1 column */
+@media (max-width: 900px) {
+  .layout-2 { grid-template-columns: 1fr; }
+}
+
+/* under 600px everything gets a bit smaller and tighter */
+@media (max-width: 600px) {
+  h1 { font-size: 32px; }
+  .container { padding: 0 16px; }
+  main.container { padding-top: 28px; }
+  .card { padding: 18px; }
+  .big-number { font-size: 56px; }
+}
