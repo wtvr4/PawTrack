@@ -131,11 +131,6 @@ main.container {
   gap: var(--gap);
 }
 
-.calc-fields {
-  gap: 16px;
-  margin-bottom: 18px;
-}
-
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -207,15 +202,6 @@ main.container {
   background: var(--green-soft);
   color: var(--green);
   font-weight: 600;
-}
-
-.pet-switcher {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
 }
 
 /* ---------- 5. buttons ---------- */
@@ -496,7 +482,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
 .list .item-title { font-weight: 600; }
 .list .item-sub { font-size: 14px; color: var(--muted); }
 
-/* ---------- 9. tables (meal log and visit history) ---------- */
+/* ---------- 9. tables (visit history) ---------- */
 
 
 .table-wrap { overflow-x: auto; }
@@ -535,15 +521,10 @@ td { padding: 12px; border-bottom: 1px solid #E6EDEA; vertical-align: middle; }
 
 .chip.active { background: var(--green); border-color: var(--green); color: #FFFFFF; font-weight: 600; }
 
-
-.result-box {
-  margin-top: 8px;
-  padding: 16px;
-  border-radius: var(--radius-small);
-  background: var(--green-soft);
-  color: var(--green-dark);
-  font-weight: 600;
-}
+/* the meal log on the food page (a tall list that scrolls when it gets long) */
+.log-filters { margin-bottom: 12px; }
+.log-list { max-height: 520px; overflow-y: auto; }
+.log-list .pet-tag { margin-top: 6px; }
 
 /* ---------- 11. footer ---------- */
 .site-footer {

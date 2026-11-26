@@ -21,16 +21,6 @@
         <a href="food.html">Food</a>
         <a href="vet.html">Vet &amp; Vaccines</a>
       </nav>
-
-      <div class="pet-switcher">
-        <label for="petSelect">Pet</label>
-        <select id="petSelect">
-          <option value="all">All pets</option>
-          <option value="luna">Luna</option>
-          <option value="milo">Milo</option>
-          <option value="saqr">Saqr</option>
-        </select>
-      </div>
     </div>
   </header>
 
@@ -86,7 +76,7 @@
 
           <div class="form-group">
             <label for="petWeight">Weight (kg) *</label>
-            <input type="number" id="petWeight" name="petWeight" min="0" step="0.1" placeholder="e.g. 4.2">
+            <input type="number" id="petWeight" name="petWeight" min="0" step="0.01" placeholder="e.g. 4.2">
             <span class="error-text" id="petWeightError"></span>
           </div>
 
@@ -103,66 +93,10 @@
     <section>
       <div class="section-title">
         <h2>Saved pets</h2>
-        <span class="badge badge-neutral" id="petCount">3 pets</span>
+        <span class="badge badge-neutral" id="petCount">0 pets</span>
       </div>
 
-      <div class="grid" id="petList">
-
-        <article class="pet-card">
-          <div class="pet-top">
-            <div class="avatar pet-purple">L</div>
-            <div>
-              <h3>Luna</h3>
-              <p>Cat &middot; Domestic shorthair</p>
-            </div>
-          </div>
-          <div class="pet-facts">
-            <div><strong>3 yrs</strong>Age</div>
-            <div><strong>4.2 kg</strong>Weight</div>
-          </div>
-          <div class="row">
-            <button type="button" class="btn btn-secondary btn-small">Edit</button>
-            <button type="button" class="btn btn-danger btn-small">Delete</button>
-          </div>
-        </article>
-
-        <article class="pet-card">
-          <div class="pet-top">
-            <div class="avatar pet-orange">M</div>
-            <div>
-              <h3>Milo</h3>
-              <p>Dog &middot; Labrador</p>
-            </div>
-          </div>
-          <div class="pet-facts">
-            <div><strong>5 yrs</strong>Age</div>
-            <div><strong>28 kg</strong>Weight</div>
-          </div>
-          <div class="row">
-            <button type="button" class="btn btn-secondary btn-small">Edit</button>
-            <button type="button" class="btn btn-danger btn-small">Delete</button>
-          </div>
-        </article>
-
-        <article class="pet-card">
-          <div class="pet-top">
-            <div class="avatar pet-blue">S</div>
-            <div>
-              <h3>Saqr</h3>
-              <p>Falcon &middot; Peregrine</p>
-            </div>
-          </div>
-          <div class="pet-facts">
-            <div><strong>2 yrs</strong>Age</div>
-            <div><strong>0.9 kg</strong>Weight</div>
-          </div>
-          <div class="row">
-            <button type="button" class="btn btn-secondary btn-small">Edit</button>
-            <button type="button" class="btn btn-danger btn-small">Delete</button>
-          </div>
-        </article>
-
-      </div>
+      <div class="grid" id="petList"></div>
     </section>
 
   </main>
@@ -180,6 +114,10 @@
   </footer>
 
   <!-- JavaScript  -->
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/pets.js"></script>
 
 </body>
 </html>
