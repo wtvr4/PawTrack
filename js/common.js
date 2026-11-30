@@ -40,17 +40,49 @@ function pad(number) {
   return "" + number;
 }
 
-// shows a red error message under a field
+// An error message sits directly after the field it describes.
 function setError(errorId, message) {
-  document.getElementById(errorId).textContent = message;
+  let error = document.getElementById(errorId);
+  let field = error.previousElementSibling;
+  error.textContent = message;
+  field.classList.add("field-invalid");
+  field.setAttribute("aria-invalid", "true");
+  field.setAttribute("aria-describedby", errorId);
 }
 
-// clears all the red error messages inside a form
 function clearErrors(formId) {
   let errors = document.getElementById(formId).getElementsByClassName("error-text");
   for (let i = 0; i < errors.length; i++) {
-    errors[i].textContent = "";
+    let error = errors[i];
+    let field = error.previousElementSibling;
+    error.textContent = "";
+    field.classList.remove("field-invalid");
+    field.removeAttribute("aria-invalid");
+    field.removeAttribute("aria-describedby");
   }
+}
+
+function focusFirstError(formId) {
+  let errors = document.getElementById(formId).getElementsByClassName("error-text");
+  for (let i = 0; i < errors.length; i++) {
+    if (errors[i].textContent !== "") {
+      errors[i].previousElementSibling.focus();
+      return;
+    }
+  }
+}
+
+function showFormStatus(formId, message) {
+  document.getElementById(formId + "Status").textContent = message;
+}
+
+function clearFormFeedback(formId) {
+  clearErrors(formId);
+  showFormStatus(formId, "");
+}
+
+function resetFormFeedback(event) {
+  clearFormFeedback(event.currentTarget.id);
 }
 
 // sorts a list by one property, direction is "asc" (small to big) or "desc" (big to small)

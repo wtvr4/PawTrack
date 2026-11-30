@@ -80,7 +80,7 @@ function filterWeek() {
 // runs when the meal form is submitted: checks the fields, then saves the meal
 function saveMeal(event) {
   event.preventDefault();
-  clearErrors("mealForm");
+  clearFormFeedback("mealForm");
 
   let petId = document.getElementById("mealPet").value;
   let mealType = document.getElementById("mealType").value;
@@ -109,6 +109,7 @@ function saveMeal(event) {
     ok = false;
   }
   if (ok === false) {
+    focusFirstError("mealForm");
     return;
   }
 
@@ -130,6 +131,7 @@ function saveMeal(event) {
   document.getElementById("mealForm").reset();
   fillPetOptions("mealPet");
   showEverything();
+  showFormStatus("mealForm", "Meal logged.");
 }
 
 function deleteMeal(id) {
@@ -140,6 +142,7 @@ function deleteMeal(id) {
 // ---------- start ----------
 fillPetOptions("mealPet");
 document.getElementById("mealForm").addEventListener("submit", saveMeal);
+document.getElementById("mealForm").addEventListener("reset", resetFormFeedback);
 document.getElementById("filterAll").addEventListener("click", filterAll);
 document.getElementById("filterToday").addEventListener("click", filterToday);
 document.getElementById("filterWeek").addEventListener("click", filterWeek);

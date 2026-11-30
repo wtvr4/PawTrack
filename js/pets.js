@@ -44,7 +44,7 @@ function showPets() {
 // runs when the form is submitted: checks the fields, then saves the pet
 function savePet(event) {
   event.preventDefault();
-  clearErrors("petForm");
+  clearFormFeedback("petForm");
 
   let name = document.getElementById("petName").value.trim();
   let species = document.getElementById("petSpecies").value;
@@ -80,6 +80,7 @@ function savePet(event) {
     ok = false;
   }
   if (ok === false) {
+    focusFirstError("petForm");
     return;
   }
 
@@ -90,14 +91,17 @@ function savePet(event) {
     birthdate: birthdate,
     weight: Number(weight)
   };
+  let message = "Changes saved.";
   if (editingId === null) {
     addItem(PETS_KEY, pet);
+    message = "Pet added.";
   } else {
     updateItem(PETS_KEY, editingId, pet);
   }
 
   document.getElementById("petForm").reset();
   showPets();
+  showFormStatus("petForm", message);
 }
 
 // puts the pet's info in the form so it can be changed
@@ -106,7 +110,7 @@ function editPet(id) {
   if (pet === null) {
     return;
   }
-  clearErrors("petForm");
+  clearFormFeedback("petForm");
   document.getElementById("petName").value = pet.name;
   document.getElementById("petSpecies").value = pet.species;
   document.getElementById("petBreed").value = pet.breed;
@@ -121,7 +125,7 @@ function editPet(id) {
 function cancelEdit() {
   editingId = null;
   document.getElementById("formTitle").textContent = "Add a pet";
-  clearErrors("petForm");
+  clearFormFeedback("petForm");
 }
 
 // deletes every item that belongs to one pet (meals, visits...)
