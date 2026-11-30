@@ -55,17 +55,12 @@ function showMealLog() {
 // picks a filter, colors the right button and redraws the list
 function setFilter(name) {
   currentFilter = name;
-  document.getElementById("filterAll").className = "chip";
-  document.getElementById("filterToday").className = "chip";
-  document.getElementById("filterWeek").className = "chip";
-  if (name === "all") {
-    document.getElementById("filterAll").className = "chip active";
-  }
-  if (name === "today") {
-    document.getElementById("filterToday").className = "chip active";
-  }
-  if (name === "week") {
-    document.getElementById("filterWeek").className = "chip active";
+  let filters = ["all", "today", "week"];
+  for (let i = 0; i < filters.length; i++) {
+    let button = document.getElementById("filter" + capitalize(filters[i]));
+    let isActive = filters[i] === name;
+    button.classList.toggle("active", isActive);
+    button.setAttribute("aria-pressed", isActive);
   }
   showMealLog();
 }

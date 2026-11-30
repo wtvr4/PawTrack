@@ -237,7 +237,7 @@ function getTodayMeals() {
         checked: false,
         overdue: false,
         statusText: "Upcoming",
-        statusClass: "badge-neutral"
+        statusClass: "badge-info"
       };
       if (findCheck(item.petId, MEAL_SLOTS[s].type) !== null) {
         item.checked = true;
@@ -256,14 +256,22 @@ function getTodayMeals() {
 
 // runs when a checkbox is clicked
 // every page that has a checklist has its own showEverything() that redraws the page
-function tickMeal(petId, slot, isChecked) {
+function tickMeal(petId, slot, checkbox) {
+  let focused = document.activeElement === checkbox;
+  let checkId = checkbox.id;
   let type = MEAL_SLOTS[slot].type;
-  if (isChecked) {
+  if (checkbox.checked) {
     markFed(petId, type);
   } else {
     unmarkFed(petId, type);
   }
   showEverything();
+  if (focused) {
+    let updatedCheckbox = document.getElementById(checkId);
+    if (updatedCheckbox !== null) {
+      updatedCheckbox.focus();
+    }
+  }
 }
 
 // draws the checklist and the progress bar
@@ -274,6 +282,7 @@ function showMealChecklist(listId, fillId, textId, word) {
   let done = 0;
   for (let i = 0; i < items.length; i++) {
     let item = items[i];
+    let checkId = "meal-check-" + item.petId + "-" + item.slot;
     let rowClass = "check-item";
     let checkedText = "";
     if (item.checked) {
@@ -282,8 +291,10 @@ function showMealChecklist(listId, fillId, textId, word) {
       done++;
     }
     html = html + '<li class="' + rowClass + '">' +
-      '<label><input type="checkbox"' + checkedText + ' onchange="tickMeal(' + item.petId + ', ' + item.slot + ', this.checked)"><span>' + item.label + '</span></label>' +
-      petTag(item.petId) +
+      '<label><span class="check-control"><input type="checkbox" id="' + checkId + '"' + checkedText +
+      ' onchange="tickMeal(' + item.petId + ', ' + item.slot + ', this)">' +
+      '<span class="check-box" aria-hidden="true"><span>&#10003;</span></span></span>' +
+      '<span class="check-name">' + item.label + '</span>' + petTag(item.petId) + '</label>' +
       '<span class="time">' + formatTime(item.time) + '</span>' +
       '<span class="badge ' + item.statusClass + '">' + item.statusText + '</span>' +
       '</li>';

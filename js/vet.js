@@ -55,9 +55,9 @@ function showVisits() {
     let days = daysUntil(visit.date);
     let status = '<span class="badge badge-neutral">Completed</span>';
     if (days === 0) {
-      status = '<span class="badge badge-danger">Today</span>';
+      status = '<span class="badge badge-warning">Today</span>';
     } else if (days > 0) {
-      status = '<span class="badge badge-warning">Upcoming</span>';
+      status = '<span class="badge badge-info">Upcoming</span>';
     }
 
     html = html + '<tr>' +
