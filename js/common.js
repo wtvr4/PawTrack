@@ -237,7 +237,7 @@ function getTodayMeals() {
         checked: false,
         overdue: false,
         statusText: "Upcoming",
-        statusClass: "badge-neutral"
+        statusClass: "badge-info"
       };
       if (findCheck(item.petId, MEAL_SLOTS[s].type) !== null) {
         item.checked = true;

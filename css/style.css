@@ -44,10 +44,11 @@
   --text: #14211E;
   --muted: #4A5A56;
 
-  --success-bg: #DDF1E7;  --success-text: #0F5132;
+  --success-bg: #E2F4E6;  --success-text: #1C7A3A;
+  --info-bg: #E6EDFF;     --info-text: #1D4ED8;
   --warning-bg: #FCEBC5;  --warning-text: #6B4300;
   --danger-bg: #FBE3E0;   --danger-text: #8F1D14;
-  --neutral-bg: #E8EEEB;  --neutral-text: #3E4D49;
+  --neutral-bg: #FFFFFF;  --neutral-text: #5C5C5C;
 
   --radius: 16px;
   --radius-small: 10px;
@@ -339,17 +340,26 @@ main.container {
 /* the small rounded status labels */
 .badge {
   display: inline-block;
-  padding: 4px 12px;
+  padding: 2px 9px;
+  border: 1px solid transparent;
   border-radius: 999px;
   font-size: 13px;
-  font-weight: 600;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
-.badge-success { background: var(--success-bg); color: var(--success-text); }
-.badge-warning { background: var(--warning-bg); color: var(--warning-text); }
-.badge-danger  { background: var(--danger-bg);  color: var(--danger-text); }
-.badge-neutral { background: var(--neutral-bg); color: var(--neutral-text); }
+.badge-success { background: var(--success-bg); color: var(--success-text); border-color: #C6E4CF; }
+.badge-info { background: var(--info-bg); color: var(--info-text); border-color: #CCD9FC; }
+.badge-warning { background: var(--warning-bg); color: var(--warning-text); border-color: #EED69C; }
+.badge-danger { background: var(--danger-bg); color: var(--danger-text); border-color: #F1C5BF; }
+.badge-neutral {
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
+  border-color: var(--border);
+  box-shadow: 0 1px 2px rgba(23, 23, 23, 0.08);
+}
 
 
 .pet-tag {
