@@ -405,25 +405,25 @@ main.container {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .pet-top { display: flex; align-items: center; gap: 14px; }
 
 /* the round circle with the pet's first letter */
 .avatar {
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   flex: none;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 24px;
+  font-weight: 600;
+  font-size: 18px;
 }
 
 .pet-top p { color: var(--muted); font-size: 13px; }
@@ -433,9 +433,6 @@ main.container {
 
 .pet-facts { display: flex; gap: 28px; font-size: 13px; color: var(--muted); }
 .pet-facts strong { display: block; color: var(--text); font-size: 14px; font-weight: 600; }
-
-.dashboard-pets .pet-card { padding: 18px; gap: 12px; }
-.dashboard-pets .avatar { width: 48px; height: 48px; font-size: 18px; font-weight: 600; }
 
 /* ---------- 7. forms  ---------- */
 
