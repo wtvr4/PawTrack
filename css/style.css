@@ -135,6 +135,15 @@ main.container {
   gap: 16px;
 }
 
+.stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
 .layout-2 {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -380,9 +389,7 @@ main.container {
 
 .stat {
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
+  padding: 16px 18px;
 }
 
 .stat .stat-number {
@@ -426,6 +433,9 @@ main.container {
 
 .pet-facts { display: flex; gap: 28px; font-size: 13px; color: var(--muted); }
 .pet-facts strong { display: block; color: var(--text); font-size: 14px; font-weight: 600; }
+
+.dashboard-pets .pet-card { padding: 18px; gap: 12px; }
+.dashboard-pets .avatar { width: 48px; height: 48px; font-size: 18px; font-weight: 600; }
 
 /* ---------- 7. forms  ---------- */
 
