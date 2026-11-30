@@ -36,6 +36,7 @@
   --green: #1B5E4F;
   --green-dark: #0F3D33;
   --green-soft: #E3EFEA;
+  --green-control: #176340;
   --bg: #F2F6F4;
   --card: #FFFFFF;
   --border: #DCE5E1;
@@ -244,37 +245,40 @@ main.container {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  min-width: 44px;
   min-height: 44px;
-  padding: 0 20px;
-  border: 1px solid var(--green);
-  border-radius: 12px;
-  background: var(--green);
+  padding: 0 13px;
+  /* Transparent borders keep the full tap area around the visible button. */
+  border: solid transparent;
+  border-width: 6px 0;
+  border-radius: 7px / 13px;
+  background-color: var(--green-control);
+  background-clip: padding-box;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
   color: #FFFFFF;
-  font: 600 15px var(--font-sans);
+  font: 500 12px/18px var(--font-sans);
   text-decoration: none;
   cursor: pointer;
 }
 
-.btn:hover { background: var(--green-dark); border-color: var(--green-dark); color: #FFFFFF; }
+.btn:hover { background-color: var(--green); color: #FFFFFF; }
 
-.btn-secondary {
-  background: var(--card);
-  color: var(--text);
-  border-color: var(--border-strong);
+.btn-secondary, .btn-secondary:hover { color: var(--text); }
+.btn-danger, .btn-danger:hover { color: var(--danger-text); }
+
+.btn-secondary, .btn-danger {
+  background-color: var(--card);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
 }
 
-.btn-secondary:hover { background: var(--bg); color: var(--text); border-color: var(--border-strong); }
+.btn-secondary:hover { background-color: var(--bg); }
+.btn-danger { box-shadow: inset 0 0 0 1px #E5B3AD; }
+.btn-danger:hover { background-color: var(--danger-bg); }
 
-.btn-danger {
-  background: var(--card);
-  color: var(--danger-text);
-  border-color: #E5B3AD;
-}
+.btn:active { box-shadow: inset 0 1px 3px rgba(20, 33, 30, 0.2); }
+.btn:focus-visible { outline-color: var(--green); }
 
-.btn-danger:hover { background: var(--danger-bg); color: var(--danger-text); border-color: #E5B3AD; }
-
-.btn-small { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.btn-small { padding: 0 10px; border-width: 8px 0; }
 
 /* ---------- 6. cards and badges  ---------- */
 .card {
@@ -603,7 +607,7 @@ td { padding: 12px; border-bottom: 1px solid #E6EDEA; vertical-align: middle; }
   .main-nav a { padding: 0 4px; }
   .main-nav .header-action { margin-left: 0; }
 
-  .btn, .chip { min-width: 44px; min-height: 44px; }
+  .chip { min-width: 44px; min-height: 44px; }
   .check-item label { flex-wrap: wrap; gap: 6px 12px; }
 
   .footer-inner { padding-top: 6px; padding-bottom: 6px; gap: 0 12px; }
