@@ -471,8 +471,8 @@ textarea { padding: 10px 12px; min-height: 90px; resize: vertical; }
 
 
 input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
-  outline: 3px solid #9CC9BC;
-  outline-offset: 1px;
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
 }
 
 
