@@ -33,9 +33,9 @@
 :root {
   --font-sans: Geist, Arial, Helvetica, sans-serif;
   --font-mono: "Geist Mono", monospace;
-  --green: #1B5E4F;
-  --green-dark: #0F3D33;
-  --green-soft: #E3EFEA;
+  --green: #094F2E;
+  --green-dark: #073C25;
+  --green-soft: #E4EFE7;
   --green-control: #176340;
   --bg: #F4F5F6;
   --card: #FFFFFF;
@@ -52,6 +52,7 @@
 
   --radius: 16px;
   --radius-small: 10px;
+  --control-radius: 8px;
   --gap: 24px;
 }
 
@@ -104,14 +105,14 @@ main.container {
 .page-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 
 .page-header .eyebrow {
   font: 400 11px/16px var(--font-mono);
-  color: var(--green);
+  color: var(--muted);
   margin-bottom: 6px;
 }
 
@@ -165,7 +166,7 @@ main.container {
 
 /* ---------- 4. header and nav (the top bar) ---------- */
 .site-header {
-  background: #094F2E;
+  background: var(--green);
 }
 
 .header-inner {
@@ -252,43 +253,61 @@ main.container {
 
 /* ---------- 5. buttons ---------- */
 .btn {
+  position: relative;
+  z-index: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
   padding: 0 13px;
-  /* Transparent borders keep the full tap area around the visible button. */
-  border: solid transparent;
-  border-width: 6px 0;
-  border-radius: 7px / 13px;
-  background-color: var(--green-control);
-  background-clip: padding-box;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
   color: #FFFFFF;
   font: 500 12px/18px var(--font-sans);
   text-decoration: none;
   cursor: pointer;
 }
 
-.btn:hover { background-color: var(--green); color: #FFFFFF; }
+/* The visible button is shorter than its clickable area. */
+.btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 6px;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  border: 1px solid var(--green);
+  border-radius: 7px;
+  background: var(--green-control);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(20, 33, 30, 0.14);
+  pointer-events: none;
+}
+
+.btn:hover { color: #FFFFFF; }
+.btn:hover::before { background: var(--green); }
 
 .btn-secondary, .btn-secondary:hover { color: var(--text); }
 .btn-danger, .btn-danger:hover { color: var(--danger-text); }
 
-.btn-secondary, .btn-danger {
-  background-color: var(--card);
-  box-shadow: inset 0 0 0 1px var(--border-strong);
+.btn-secondary::before, .btn-danger::before {
+  background: var(--card);
+  border-color: var(--border);
+  box-shadow: 0 1px 2px rgba(20, 33, 30, 0.1);
 }
 
-.btn-secondary:hover { background-color: var(--bg); }
-.btn-danger { box-shadow: inset 0 0 0 1px #E5B3AD; }
-.btn-danger:hover { background-color: var(--danger-bg); }
+.btn-secondary:hover::before { background: var(--bg); }
+.btn-danger::before { border-color: #E5B3AD; }
+.btn-danger:hover::before { background: var(--danger-bg); }
 
-.btn:active { box-shadow: inset 0 1px 3px rgba(20, 33, 30, 0.2); }
-.btn:focus-visible, .chip:focus-visible { outline-color: var(--green); }
+.btn:active::before {
+  box-shadow: inset 0 1px 3px rgba(20, 33, 30, 0.2);
+}
 
-.btn-small { padding: 0 10px; border-width: 8px 0; }
+.btn-small { padding: 0 10px; }
+.btn-small::before { top: 8px; bottom: 8px; }
 
 /* ---------- 6. cards and badges  ---------- */
 .card {
@@ -471,10 +490,9 @@ textarea { padding: 10px 12px; min-height: 90px; resize: vertical; }
 
 
 input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
-  outline: 3px solid #9CC9BC;
-  outline-offset: 1px;
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
 }
-
 
 .error-text { color: var(--danger-text); font-size: 13px; min-height: 18px; }
 .form-group .field-invalid { border-color: var(--danger-text); }
@@ -526,8 +544,6 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
 
 .check-control input {
   position: absolute;
-  top: 0;
-  left: 0;
   width: 21px;
   height: 21px;
   margin: 0;
@@ -551,8 +567,15 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
   border-color: var(--success-text);
 }
 
-.check-box span { visibility: hidden; color: #FFFFFF; font-weight: 700; }
-.check-control input:checked + .check-box span { visibility: visible; }
+.check-control input:checked + .check-box::after {
+  content: "";
+  box-sizing: border-box;
+  width: 10px;
+  height: 5px;
+  border-left: 2px solid #FFFFFF;
+  border-bottom: 2px solid #FFFFFF;
+  transform: rotate(-45deg);
+}
 
 .check-control input:focus-visible + .check-box {
   outline: 3px solid var(--green);
@@ -613,7 +636,8 @@ td { padding: 12px; border-bottom: 1px solid #E6EDEA; vertical-align: middle; }
   padding: 0 3px;
 }
 
-.filter-background {
+.filter-row::before {
+  content: "";
   position: absolute;
   top: 6px;
   right: 0;
@@ -633,7 +657,7 @@ td { padding: 12px; border-bottom: 1px solid #E6EDEA; vertical-align: middle; }
   min-height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--control-radius);
   background: transparent;
   color: var(--muted);
   font: 500 13px/18px var(--font-sans);
@@ -663,8 +687,8 @@ td { padding: 12px; border-bottom: 1px solid #E6EDEA; vertical-align: middle; }
 
 /* ---------- 11. footer ---------- */
 .site-footer {
-  background: #094F2E;
-  border-top: 1px solid #073C25;
+  background: var(--green);
+  border-top: 1px solid var(--green-dark);
 }
 
 .footer-inner {
@@ -713,11 +737,9 @@ td { padding: 12px; border-bottom: 1px solid #E6EDEA; vertical-align: middle; }
   main.container { padding-bottom: 20px; }
   .card { padding: 18px; }
   .stat { padding: 14px; }
-
   .main-nav { flex-basis: 100%; justify-content: space-between; gap: 2px; }
   .main-nav a { padding: 0 4px; }
   .main-nav .header-action { margin-left: 0; }
-
   .footer-inner nav { gap: 0 4px; }
   .big-number { font-size: 32px; }
 }

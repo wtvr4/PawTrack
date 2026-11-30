@@ -131,7 +131,7 @@ function saveMeal(event) {
   document.getElementById("mealForm").reset();
   fillPetOptions("mealPet");
   showEverything();
-  showFormStatus("mealForm", "Meal logged.");
+  document.getElementById("mealFormStatus").textContent = "Meal logged.";
 }
 
 function deleteMeal(id) {

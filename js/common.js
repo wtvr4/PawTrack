@@ -40,7 +40,7 @@ function pad(number) {
   return "" + number;
 }
 
-// An error message sits directly after the field it describes.
+// each error message sits immediately after the field it describes
 function setError(errorId, message) {
   let error = document.getElementById(errorId);
   let field = error.previousElementSibling;
@@ -50,7 +50,8 @@ function setError(errorId, message) {
   field.setAttribute("aria-describedby", errorId);
 }
 
-function clearErrors(formId) {
+function clearFormFeedback(formId) {
+  document.getElementById(formId + "Status").textContent = "";
   let errors = document.getElementById(formId).getElementsByClassName("error-text");
   for (let i = 0; i < errors.length; i++) {
     let error = errors[i];
@@ -62,6 +63,10 @@ function clearErrors(formId) {
   }
 }
 
+function resetFormFeedback(event) {
+  clearFormFeedback(event.currentTarget.id);
+}
+
 function focusFirstError(formId) {
   let errors = document.getElementById(formId).getElementsByClassName("error-text");
   for (let i = 0; i < errors.length; i++) {
@@ -70,19 +75,6 @@ function focusFirstError(formId) {
       return;
     }
   }
-}
-
-function showFormStatus(formId, message) {
-  document.getElementById(formId + "Status").textContent = message;
-}
-
-function clearFormFeedback(formId) {
-  clearErrors(formId);
-  showFormStatus(formId, "");
-}
-
-function resetFormFeedback(event) {
-  clearFormFeedback(event.currentTarget.id);
 }
 
 // sorts a list by one property, direction is "asc" (small to big) or "desc" (big to small)
@@ -325,7 +317,7 @@ function showMealChecklist(listId, fillId, textId, word) {
     html = html + '<li class="' + rowClass + '">' +
       '<label><span class="check-control"><input type="checkbox" id="' + checkId + '"' + checkedText +
       ' onchange="tickMeal(' + item.petId + ', ' + item.slot + ', this)">' +
-      '<span class="check-box" aria-hidden="true"><span>&#10003;</span></span></span>' +
+      '<span class="check-box" aria-hidden="true"></span></span>' +
       '<span class="check-name">' + item.label + '</span>' + petTag(item.petId) + '</label>' +
       '<span class="time">' + formatTime(item.time) + '</span>' +
       '<span class="badge ' + item.statusClass + '">' + item.statusText + '</span>' +
