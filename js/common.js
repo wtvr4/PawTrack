@@ -325,7 +325,7 @@ function showMealChecklist(listId, fillId, textId, word) {
     html = html + '<li class="' + rowClass + '">' +
       '<label><span class="check-control"><input type="checkbox" id="' + checkId + '"' + checkedText +
       ' onchange="tickMeal(' + item.petId + ', ' + item.slot + ', this)">' +
-      '<span class="check-box" aria-hidden="true"><span>&#10003;</span></span></span>' +
+      '<span class="check-box" aria-hidden="true"></span></span>' +
       '<span class="check-name">' + item.label + '</span>' + petTag(item.petId) + '</label>' +
       '<span class="time">' + formatTime(item.time) + '</span>' +
       '<span class="badge ' + item.statusClass + '">' + item.statusText + '</span>' +
