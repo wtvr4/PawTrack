@@ -292,30 +292,30 @@ main.container {
 .card h2 { margin-bottom: 4px; }
 .card .card-note { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
 
-/* the dark green card (next vet visit) */
+/* a light green background marks the next vet visit */
 .card-green {
-  background: var(--green);
-  border-color: var(--green);
-  color: #FFFFFF;
+  background: #EDF4EF;
+  border-color: #D8E5DC;
 }
 
 .card-green .label {
   font: 400 11px/16px var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #CFE6DF;
+  color: var(--green);
 }
 
-.card-green .soft { color: #CFE6DF; }
+.card-green .soft { color: var(--muted); }
+.card-green .big-number { color: var(--green); }
 
-/* the button inside the green card needs space above it */
-.card-green .btn { margin-top: 16px; }
+.card-green .btn { margin-top: 8px; }
 
 
 .countdown {
   align-items: baseline;
   margin: 12px 0;
 }
+
+.countdown[hidden] { display: none; }
+.countdown[hidden] + .visit-title { margin-top: 12px; }
 
 .countdown-text {
   font-size: 14px;
@@ -330,6 +330,8 @@ main.container {
 .visit-info {
   margin-top: 4px;
 }
+
+.visit-info:empty { display: none; }
 
 .big-number {
   font-size: 36px;

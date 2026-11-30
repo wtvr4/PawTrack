@@ -36,7 +36,7 @@
         <p class="subtitle">Everything your pets need today, in one place.</p>
       </div>
       <div class="row">
-        <a class="btn btn-secondary" href="html/vet.html">Book vet visit</a>
+        <a class="btn btn-secondary" href="html/vet.html#bookvisit">Book vet visit</a>
       </div>
     </section>
 
@@ -89,11 +89,11 @@
 
         <div class="card card-green">
           <p class="label">Next vet visit</p>
-          <div class="row countdown">
-            <span class="big-number" id="visitDays">-</span>
-            <span class="countdown-text" id="visitDaysText">no upcoming visits</span>
+          <div class="row countdown" id="visitCountdown" hidden>
+            <span class="big-number" id="visitDays"></span>
+            <span class="countdown-text" id="visitDaysText"></span>
           </div>
-          <p class="visit-title" id="nextVisitTitle">no visit booked yet</p>
+          <p class="visit-title" id="nextVisitTitle">No upcoming visits.</p>
           <p class="soft visit-info" id="nextVisitInfo"></p>
           <a class="btn btn-secondary" href="html/vet.html">View details</a>
         </div>
