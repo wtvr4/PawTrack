@@ -37,9 +37,9 @@
   --green-dark: #0F3D33;
   --green-soft: #E3EFEA;
   --green-control: #176340;
-  --bg: #F2F6F4;
+  --bg: #F4F5F6;
   --card: #FFFFFF;
-  --border: #DCE5E1;
+  --border: #DDE3E7;
   --border-strong: #AFC2BB;
   --text: #14211E;
   --muted: #4A5A56;
@@ -94,11 +94,11 @@ a:hover { color: var(--green-dark); }
 }
 
 main.container {
-  padding-top: 40px;
+  padding-top: 20px;
   padding-bottom: 64px;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 26px;
 }
 
 .page-header {
@@ -686,7 +686,7 @@ td { padding: 12px; border-bottom: 1px solid #E6EDEA; vertical-align: middle; }
 @media (max-width: 600px) {
   .container { padding-left: 16px; padding-right: 16px; }
   .header-inner { padding-top: 8px; padding-bottom: 8px; gap: 4px; }
-  main.container { padding-top: 28px; padding-bottom: 20px; }
+  main.container { padding-bottom: 20px; }
   .card { padding: 18px; }
   .stat { padding: 14px; }
 
