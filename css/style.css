@@ -16,8 +16,23 @@
    12. responsive
    ========================================================== */
 
+@font-face {
+  font-family: Geist;
+  src: url("../fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/GeistMono-Variable.woff2") format("woff2");
+  font-display: swap;
+}
+
 /* 1. variables (if i change a color here it changes everywhere)  */
 :root {
+  --font-sans: Geist, Arial, Helvetica, sans-serif;
+  --font-mono: "Geist Mono", monospace;
   --green: #1B5E4F;
   --green-dark: #0F3D33;
   --green-soft: #E3EFEA;
@@ -47,19 +62,20 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 h1, h2, h3 {
   margin: 0;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
-h1 { font-size: 40px; line-height: 1.1; }
-h2 { font-size: 22px; }
-h3 { font-size: 19px; }
+h1 { font-size: 22px; line-height: 28px; letter-spacing: -0.04em; }
+h2 { font-size: 16px; line-height: 22px; }
+h3 { font-size: 15px; line-height: 21px; }
 
 p { margin: 0; }
 
@@ -92,8 +108,7 @@ main.container {
 }
 
 .page-header .eyebrow {
-  font-size: 15px;
-  font-weight: 600;
+  font: 400 11px/16px var(--font-mono);
   color: var(--green);
   margin-bottom: 6px;
 }
@@ -101,7 +116,7 @@ main.container {
 .page-header .subtitle {
   margin-top: 10px;
   color: var(--muted);
-  font-size: 17px;
+  font-size: 14px;
 }
 
 .section-title {
@@ -216,7 +231,7 @@ main.container {
   border-radius: 12px;
   background: var(--green);
   color: #FFFFFF;
-  font: 600 15px Arial, Helvetica, sans-serif;
+  font: 600 15px var(--font-sans);
   text-decoration: none;
   cursor: pointer;
 }
@@ -250,7 +265,7 @@ main.container {
 }
 
 .card h2 { margin-bottom: 4px; }
-.card .card-note { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+.card .card-note { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
 
 /* the dark green card (next vet visit) */
 .card-green {
@@ -260,8 +275,7 @@ main.container {
 }
 
 .card-green .label {
-  font-size: 13px;
-  font-weight: 600;
+  font: 400 11px/16px var(--font-mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #CFE6DF;
@@ -279,12 +293,12 @@ main.container {
 }
 
 .countdown-text {
-  font-size: 22px;
+  font-size: 14px;
   font-weight: 500;
 }
 
 .visit-title {
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -293,9 +307,9 @@ main.container {
 }
 
 .big-number {
-  font-size: 72px;
+  font-size: 36px;
   line-height: 1;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* the small rounded status labels */
@@ -336,12 +350,12 @@ main.container {
 }
 
 .stat .stat-number {
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
 }
 
-.stat .stat-label { color: var(--muted); font-size: 14px; }
+.stat .stat-label { color: var(--muted); font-size: 13px; }
 
 /* the cards that show each pet */
 .pet-card {
@@ -369,13 +383,13 @@ main.container {
   font-size: 24px;
 }
 
-.pet-top p { color: var(--muted); font-size: 14px; }
+.pet-top p { color: var(--muted); font-size: 13px; }
 
 
 .pet-card .badge { align-self: flex-start; }
 
-.pet-facts { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
-.pet-facts strong { display: block; color: var(--text); font-size: 16px; }
+.pet-facts { display: flex; gap: 28px; font-size: 13px; color: var(--muted); }
+.pet-facts strong { display: block; color: var(--text); font-size: 14px; font-weight: 600; }
 
 /* ---------- 7. forms  ---------- */
 
@@ -393,7 +407,7 @@ main.container {
 
 .form-group-spaced { margin-bottom: 20px; }
 
-label { font-size: 14px; font-weight: 600; }
+label { font-size: 13px; font-weight: 500; }
 
 input[type="text"],
 input[type="number"],
@@ -407,7 +421,7 @@ textarea {
   border-radius: var(--radius-small);
   background: #FFFFFF;
   color: var(--text);
-  font: 400 16px Arial, Helvetica, sans-serif;
+  font: 400 16px/1.4 var(--font-sans);
 }
 
 textarea { padding: 10px 12px; min-height: 90px; resize: vertical; }
@@ -454,6 +468,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
   align-items: center;
   gap: 14px;
   min-height: 44px;
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
 }
@@ -480,14 +495,14 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
 }
 
 .list .item-title { font-weight: 600; }
-.list .item-sub { font-size: 14px; color: var(--muted); }
+.list .item-sub { font-size: 13px; color: var(--muted); }
 
 /* ---------- 9. tables (visit history) ---------- */
 
 
 .table-wrap { overflow-x: auto; }
 
-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
 
 th {
   text-align: left;
@@ -514,7 +529,7 @@ td { padding: 12px; border-bottom: 1px solid #E6EDEA; vertical-align: middle; }
   border-radius: 999px;
   background: #FFFFFF;
   color: var(--text);
-  font: 500 14px Arial, Helvetica, sans-serif;
+  font: 500 14px var(--font-sans);
   cursor: pointer;
 }
 
@@ -557,7 +572,6 @@ td { padding: 12px; border-bottom: 1px solid #E6EDEA; vertical-align: middle; }
 
 /* under 600px everything gets a bit smaller and tighter */
 @media (max-width: 600px) {
-  h1 { font-size: 32px; }
   .container { padding-left: 16px; padding-right: 16px; }
   .header-inner { padding-top: 8px; padding-bottom: 8px; gap: 4px; }
   main.container { padding-top: 28px; padding-bottom: 20px; }
@@ -579,7 +593,7 @@ td { padding: 12px; border-bottom: 1px solid #E6EDEA; vertical-align: middle; }
     min-width: 44px;
     min-height: 44px;
   }
-  .big-number { font-size: 56px; }
+  .big-number { font-size: 32px; }
 }
 
 @media (max-width: 389px) {
