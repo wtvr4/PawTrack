@@ -80,6 +80,7 @@ function savePet(event) {
     ok = false;
   }
   if (ok === false) {
+    focusFirstError("petForm");
     return;
   }
 

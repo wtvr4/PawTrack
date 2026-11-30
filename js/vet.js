@@ -110,6 +110,7 @@ function saveVisit(event) {
     ok = false;
   }
   if (ok === false) {
+    focusFirstError("visitForm");
     return;
   }
 
@@ -168,6 +169,7 @@ function saveVaccine(event) {
     ok = false;
   }
   if (ok === false) {
+    focusFirstError("vaccineForm");
     return;
   }
 
@@ -193,5 +195,7 @@ function deleteVaccine(id) {
 fillPetOptions("visitPet");
 fillPetOptions("vaccinePet");
 document.getElementById("visitForm").addEventListener("submit", saveVisit);
+document.getElementById("visitForm").addEventListener("reset", resetFormErrors);
 document.getElementById("vaccineForm").addEventListener("submit", saveVaccine);
+document.getElementById("vaccineForm").addEventListener("reset", resetFormErrors);
 showEverything();

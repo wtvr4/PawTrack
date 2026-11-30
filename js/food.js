@@ -109,6 +109,7 @@ function saveMeal(event) {
     ok = false;
   }
   if (ok === false) {
+    focusFirstError("mealForm");
     return;
   }
 
@@ -140,6 +141,7 @@ function deleteMeal(id) {
 // ---------- start ----------
 fillPetOptions("mealPet");
 document.getElementById("mealForm").addEventListener("submit", saveMeal);
+document.getElementById("mealForm").addEventListener("reset", resetFormErrors);
 document.getElementById("filterAll").addEventListener("click", filterAll);
 document.getElementById("filterToday").addEventListener("click", filterToday);
 document.getElementById("filterWeek").addEventListener("click", filterWeek);
