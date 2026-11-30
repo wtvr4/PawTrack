@@ -37,9 +37,9 @@
   --green-dark: #0F3D33;
   --green-soft: #E3EFEA;
   --green-control: #176340;
-  --bg: #F2F6F4;
+  --bg: #F4F5F6;
   --card: #FFFFFF;
-  --border: #DCE5E1;
+  --border: #DDE3E7;
   --border-strong: #AFC2BB;
   --text: #14211E;
   --muted: #4A5A56;
@@ -94,11 +94,11 @@ a:hover { color: var(--green-dark); }
 }
 
 main.container {
-  padding-top: 40px;
-  padding-bottom: 64px;
+  padding-top: 20px;
+  padding-bottom: 24px;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 26px;
 }
 
 .page-header {
@@ -654,8 +654,8 @@ td { padding: 12px; border-bottom: 1px solid #E6EDEA; vertical-align: middle; }
 
 /* ---------- 11. footer ---------- */
 .site-footer {
-  background: var(--card);
-  border-top: 1px solid var(--border);
+  background: #094F2E;
+  border-top: 1px solid #073C25;
 }
 
 .footer-inner {
@@ -663,15 +663,30 @@ td { padding: 12px; border-bottom: 1px solid #E6EDEA; vertical-align: middle; }
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
-  padding-top: 24px;
-  padding-bottom: 24px;
-  color: var(--muted);
-  font-size: 14px;
+  gap: 0 12px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  font-size: 12px;
 }
 
-.footer-inner nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.footer-inner a { font-weight: 600; }
+.footer-brand { min-height: 44px; font-size: 14px; }
+.footer-brand img { width: 16px; height: auto; }
+
+.footer-inner nav { display: flex; flex-wrap: wrap; gap: 0 12px; }
+
+.footer-inner nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.footer-inner nav a:hover { color: #FFFFFF; text-decoration: underline; }
+.site-footer a:focus-visible { outline-color: #FFFFFF; }
 
 /* ---------- 12. responsive (changes when resize) ---------- */
 
@@ -686,7 +701,7 @@ td { padding: 12px; border-bottom: 1px solid #E6EDEA; vertical-align: middle; }
 @media (max-width: 600px) {
   .container { padding-left: 16px; padding-right: 16px; }
   .header-inner { padding-top: 8px; padding-bottom: 8px; gap: 4px; }
-  main.container { padding-top: 28px; padding-bottom: 20px; }
+  main.container { padding-bottom: 20px; }
   .card { padding: 18px; }
   .stat { padding: 14px; }
 
@@ -694,15 +709,7 @@ td { padding: 12px; border-bottom: 1px solid #E6EDEA; vertical-align: middle; }
   .main-nav a { padding: 0 4px; }
   .main-nav .header-action { margin-left: 0; }
 
-  .footer-inner { padding-top: 6px; padding-bottom: 6px; gap: 0 12px; }
   .footer-inner nav { gap: 0 4px; }
-  .footer-inner nav a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-  }
   .big-number { font-size: 32px; }
 }
 
