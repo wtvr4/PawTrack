@@ -79,7 +79,7 @@ function showVisits() {
 // runs when the visit form is submitted: checks the fields, then saves the visit
 function saveVisit(event) {
   event.preventDefault();
-  clearErrors("visitForm");
+  clearFormFeedback("visitForm");
 
   let petId = document.getElementById("visitPet").value;
   let date = document.getElementById("visitDate").value;
@@ -132,6 +132,7 @@ function saveVisit(event) {
   document.getElementById("visitForm").reset();
   fillPetOptions("visitPet");
   showEverything();
+  showFormStatus("visitForm", "Visit saved.");
 }
 
 function deleteVisit(id) {
@@ -142,7 +143,7 @@ function deleteVisit(id) {
 // runs when the vaccine form is submitted: checks the fields, then saves the vaccine
 function saveVaccine(event) {
   event.preventDefault();
-  clearErrors("vaccineForm");
+  clearFormFeedback("vaccineForm");
 
   let petId = document.getElementById("vaccinePet").value;
   let name = document.getElementById("vaccineName").value.trim();
@@ -184,6 +185,7 @@ function saveVaccine(event) {
   document.getElementById("vaccineForm").reset();
   fillPetOptions("vaccinePet");
   showEverything();
+  showFormStatus("vaccineForm", "Vaccine saved.");
 }
 
 function deleteVaccine(id) {
@@ -195,7 +197,7 @@ function deleteVaccine(id) {
 fillPetOptions("visitPet");
 fillPetOptions("vaccinePet");
 document.getElementById("visitForm").addEventListener("submit", saveVisit);
-document.getElementById("visitForm").addEventListener("reset", resetFormErrors);
+document.getElementById("visitForm").addEventListener("reset", resetFormFeedback);
 document.getElementById("vaccineForm").addEventListener("submit", saveVaccine);
-document.getElementById("vaccineForm").addEventListener("reset", resetFormErrors);
+document.getElementById("vaccineForm").addEventListener("reset", resetFormFeedback);
 showEverything();

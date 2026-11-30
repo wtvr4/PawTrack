@@ -72,8 +72,17 @@ function focusFirstError(formId) {
   }
 }
 
-function resetFormErrors(event) {
-  clearErrors(event.currentTarget.id);
+function showFormStatus(formId, message) {
+  document.getElementById(formId + "Status").textContent = message;
+}
+
+function clearFormFeedback(formId) {
+  clearErrors(formId);
+  showFormStatus(formId, "");
+}
+
+function resetFormFeedback(event) {
+  clearFormFeedback(event.currentTarget.id);
 }
 
 // sorts a list by one property, direction is "asc" (small to big) or "desc" (big to small)
