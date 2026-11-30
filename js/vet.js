@@ -131,7 +131,7 @@ function saveVisit(event) {
   document.getElementById("visitForm").reset();
   fillPetOptions("visitPet");
   showEverything();
-  showFormStatus("visitForm", "Visit saved.");
+  document.getElementById("visitFormStatus").textContent = "Visit saved.";
 }
 
 function deleteVisit(id) {
@@ -184,7 +184,7 @@ function saveVaccine(event) {
   document.getElementById("vaccineForm").reset();
   fillPetOptions("vaccinePet");
   showEverything();
-  showFormStatus("vaccineForm", "Vaccine saved.");
+  document.getElementById("vaccineFormStatus").textContent = "Vaccine saved.";
 }
 
 function deleteVaccine(id) {
@@ -196,7 +196,7 @@ function deleteVaccine(id) {
 fillPetOptions("visitPet");
 fillPetOptions("vaccinePet");
 document.getElementById("visitForm").addEventListener("submit", saveVisit);
-document.getElementById("visitForm").addEventListener("reset", resetFormFeedback);
 document.getElementById("vaccineForm").addEventListener("submit", saveVaccine);
+document.getElementById("visitForm").addEventListener("reset", resetFormFeedback);
 document.getElementById("vaccineForm").addEventListener("reset", resetFormFeedback);
 showEverything();

@@ -101,7 +101,7 @@ function savePet(event) {
 
   document.getElementById("petForm").reset();
   showPets();
-  showFormStatus("petForm", message);
+  document.getElementById("petFormStatus").textContent = message;
 }
 
 // puts the pet's info in the form so it can be changed
