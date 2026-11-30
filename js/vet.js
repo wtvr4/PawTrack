@@ -15,11 +15,11 @@ function showVisits() {
   let upcoming = [];
   let past = [];
   for (let i = 0; i < all.length; i++) {
-    all[i].sortKey = all[i].date + " " + all[i].time;
-    if (all[i].date >= today) {
-      upcoming.push(all[i]);
-    } else {
+    all[i].sortKey = all[i].date + " " + (all[i].time || "");
+    if (visitHasPassed(all[i])) {
       past.push(all[i]);
+    } else {
+      upcoming.push(all[i]);
     }
   }
   sortByKey(upcoming, "sortKey", "asc");
@@ -37,7 +37,7 @@ function showVisits() {
     let visit = visits[i];
 
     let dateText = formatDate(visit.date);
-    if (visit.time !== "") {
+    if (visit.time) {
       dateText = dateText + "<br>" + formatTime(visit.time);
     }
     let reasonText = safe(visit.reason);
@@ -52,11 +52,10 @@ function showVisits() {
     if (visit.cost !== "") {
       costText = "AED " + visit.cost;
     }
-    let days = daysUntil(visit.date);
-    let status = '<span class="badge badge-neutral">Completed</span>';
-    if (days === 0) {
+    let status = '<span class="badge badge-neutral">Past</span>';
+    if (i < upcoming.length && visit.date === today) {
       status = '<span class="badge badge-warning">Today</span>';
-    } else if (days > 0) {
+    } else if (i < upcoming.length) {
       status = '<span class="badge badge-info">Upcoming</span>';
     }
 

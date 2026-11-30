@@ -82,7 +82,7 @@ function getPetBadge(pet, meals) {
   // 3. a vet visit in the next 7 days
   let visits = getList(VISITS_KEY);
   for (let i = 0; i < visits.length; i++) {
-    if (visits[i].petId === pet.id) {
+    if (visits[i].petId === pet.id && !visitHasPassed(visits[i])) {
       let days = daysUntil(visits[i].date);
       if (days === 0) {
         return '<span class="badge badge-warning">Vet visit today</span>';

@@ -135,6 +135,15 @@ main.container {
   gap: 16px;
 }
 
+.stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
 .layout-2 {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -292,30 +301,30 @@ main.container {
 .card h2 { margin-bottom: 4px; }
 .card .card-note { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
 
-/* the dark green card (next vet visit) */
+/* a light green background marks the next vet visit */
 .card-green {
-  background: var(--green);
-  border-color: var(--green);
-  color: #FFFFFF;
+  background: #EDF4EF;
+  border-color: #D8E5DC;
 }
 
 .card-green .label {
   font: 400 11px/16px var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #CFE6DF;
+  color: var(--green);
 }
 
-.card-green .soft { color: #CFE6DF; }
+.card-green .soft { color: var(--muted); }
+.card-green .big-number { color: var(--green); }
 
-/* the button inside the green card needs space above it */
-.card-green .btn { margin-top: 16px; }
+.card-green .btn { margin-top: 8px; }
 
 
 .countdown {
   align-items: baseline;
   margin: 12px 0;
 }
+
+.countdown[hidden] { display: none; }
+.countdown[hidden] + .visit-title { margin-top: 12px; }
 
 .countdown-text {
   font-size: 14px;
@@ -330,6 +339,8 @@ main.container {
 .visit-info {
   margin-top: 4px;
 }
+
+.visit-info:empty { display: none; }
 
 .big-number {
   font-size: 36px;
@@ -378,9 +389,7 @@ main.container {
 
 .stat {
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
+  padding: 16px 18px;
 }
 
 .stat .stat-number {
@@ -424,6 +433,9 @@ main.container {
 
 .pet-facts { display: flex; gap: 28px; font-size: 13px; color: var(--muted); }
 .pet-facts strong { display: block; color: var(--text); font-size: 14px; font-weight: 600; }
+
+.dashboard-pets .pet-card { padding: 18px; gap: 12px; }
+.dashboard-pets .avatar { width: 48px; height: 48px; font-size: 18px; font-weight: 600; }
 
 /* ---------- 7. forms  ---------- */
 

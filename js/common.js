@@ -346,15 +346,22 @@ function showMealChecklist(listId, fillId, textId, word) {
 
 // ---------- 6. next vet visit (used by the dashboard and the vet page) ----------
 
-// the closest visit from today on, gives back null if there is none
+// visits without a time stay upcoming until the date has passed
+function visitHasPassed(visit) {
+  let today = getToday();
+  let time = visit.time || "";
+  return visit.date < today ||
+    (visit.date === today && time !== "" && time < getNowTime());
+}
+
+// the closest upcoming visit, gives back null if there is none
 function getNextVisit() {
   let visits = getList(VISITS_KEY);
-  let today = getToday();
   let next = null;
   for (let i = 0; i < visits.length; i++) {
     let visit = visits[i];
-    if (visit.date >= today) {
-      if (next === null || visit.date + visit.time < next.date + next.time) {
+    if (!visitHasPassed(visit)) {
+      if (next === null || visit.date + (visit.time || "") < next.date + (next.time || "")) {
         next = visit;
       }
     }
@@ -365,10 +372,9 @@ function getNextVisit() {
 // fills the green "next vet visit" card
 function showNextVisit() {
   let visit = getNextVisit();
+  document.getElementById("visitCountdown").hidden = visit === null;
   if (visit === null) {
-    document.getElementById("visitDays").textContent = "-";
-    document.getElementById("visitDaysText").textContent = "no upcoming visits";
-    document.getElementById("nextVisitTitle").textContent = "no visit booked yet";
+    document.getElementById("nextVisitTitle").textContent = "No upcoming visits.";
     document.getElementById("nextVisitInfo").textContent = "";
     return;
   }
@@ -386,7 +392,7 @@ function showNextVisit() {
   }
   document.getElementById("nextVisitTitle").innerHTML = safe(getPetName(visit.petId)) + " &middot; " + safe(visit.reason);
   let info = formatDateWithDay(visit.date);
-  if (visit.time !== "") {
+  if (visit.time) {
     info = info + " &middot; " + formatTime(visit.time);
   }
   if (visit.clinic !== "") {

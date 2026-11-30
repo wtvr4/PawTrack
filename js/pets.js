@@ -117,14 +117,16 @@ function editPet(id) {
   document.getElementById("petBirthdate").value = pet.birthdate;
   document.getElementById("petWeight").value = pet.weight;
   document.getElementById("formTitle").textContent = "Edit pet";
+  document.getElementById("petReset").textContent = "Cancel edit";
   editingId = pet.id;
-  window.scrollTo(0, 0);
+  document.getElementById("petName").focus();
 }
 
 // runs when the clear button is clicked (or the form is reset after saving)
 function cancelEdit() {
   editingId = null;
   document.getElementById("formTitle").textContent = "Add a pet";
+  document.getElementById("petReset").textContent = "Clear";
   clearFormFeedback("petForm");
 }
 
