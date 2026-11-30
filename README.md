@@ -1,9 +1,10 @@
 # PawTrack
 
+![Banner](/images/Banner.png)
+
 A simple website for keeping track of your pets: their meals, vet visits and vaccines, all in one place.
 
-**Live site:** [link]
-
+**Live site:** [PawTrack](https://pawtrackprjct.netlify.app/)
 ---
 
 ## The problem
@@ -65,12 +66,12 @@ Every page loads `storage.js`, then `common.js`, then its own file. The order ma
 
 ## Team
 
-| Name | Role |
-|------|------|
-| Mohamed Badir AlAli | Shared work equally |
-| Name 2 | Shared work equally |
-| Name 3 | Shared work equally |
-| Name 4 | Shared work equally |
+| Name | ID | Role |
+|------|------|------|
+| Mohamed Badir AlAli | U24103054 | Shared work equally |
+| Dawn Saju | U25101915 | Shared work equally |
+| Awad Alketbi | U22201248 | Shared work equally |
+| Mayed Alhammadi | U24100448 | Shared work equally |
 
 ## Future expansion
 
